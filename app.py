@@ -1,4 +1,12 @@
-import spaces                         # ZeroGPU ki kavali
+try:
+    import spaces                     # ZeroGPU ki kavali (HF Spaces lo untundi)
+except ImportError:                   # local run lo 'spaces' undadu -> no-op shim
+    class _LocalSpaces:
+        @staticmethod
+        def GPU(fn=None, **kwargs):
+            return fn if fn is not None else (lambda f: f)
+    spaces = _LocalSpaces()
+
 import torch
 import matplotlib
 matplotlib.use("Agg")               # HF Space lo display ledu -> Agg backend
